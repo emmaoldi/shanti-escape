@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c34">
+  <meta name="description" content="SHANTI Resort & Deluxe SPA — wyjątkowy pobyt wellness dla dwojga na Litwie.">
+  <title>SHANTI | Far from ordinary. Close to home.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./translations.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="SHANTI — home"><span class="brand-flower">✺</span> SHANTI <small>RESORT & SPA</small></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#experience" data-i18n="navExperience">Experience</a>
+      <a href="#offers" data-i18n="navOffers">Offers</a>
+      <a href="#journey" data-i18n="navJourney">Discover</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-switch" id="lang-switch" aria-label="Switch language">PL <span aria-hidden="true">⌄</span></button>
+      <a class="btn btn-small btn-outline-light" id="header-book" href="#offers" data-i18n="book">Book your escape</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo"></div><div class="hero-shade"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow light" data-i18n="heroEyebrow">AN EXOTIC ESCAPE IN LITHUANIA</p>
+        <h1 id="hero-title" data-i18n="heroTitle">Far from ordinary.<br>Close to home.</h1>
+        <p class="hero-sub" data-i18n="heroDescription">Leave everyday life behind. Rediscover each other in an Indian-inspired wellness retreat — closer than you think.</p>
+        <a class="btn btn-gold" href="#offers" data-i18n="exploreOffers">Explore the escapes ↗</a>
+      </div>
+      <span class="hero-side">SHANTI / LITHUANIA / WELLNESS</span>
+      <a class="scroll-hint" href="#experience" aria-label="Scroll to experience">↓ <span data-i18n="scroll">SCROLL TO DISCOVER</span></a>
+    </section>
+    <section class="intro section-pad reveal" id="experience">
+      <p class="eyebrow" data-i18n="introEyebrow">A DIFFERENT KIND OF GETAWAY</p>
+      <h2 data-i18n="introTitle">Another world.<br><em>Just next door.</em></h2>
+      <p class="section-copy" data-i18n="introDescription">You don't need a long-haul flight for a meaningful escape. SHANTI offers tranquility, thoughtful hospitality and an oriental-inspired spa experience in the heart of Lithuania.</p>
+      <div class="stat-strip"><div><strong>02</strong><span data-i18n="statNights">nights to reconnect</span></div><div><strong>∞</strong><span data-i18n="statSpa">spa time with the weekend package</span></div><div><strong>01</strong><span data-i18n="statJourney">unforgettable escape</span></div></div>
+    </section>
+    <section class="story-grid section-pad">
+      <div class="story-image image-one" role="img" aria-label="Relaxing wellness pool"></div>
+      <div class="story-content reveal"><p class="eyebrow" data-i18n="featureEyebrow">SPACE TO SLOW DOWN</p><h2 data-i18n="featureTitle">Press pause.<br><em>Feel everything.</em></h2><p data-i18n="featureDescription">Swap your schedule for slow mornings, soothing spa rituals, vegetarian food and time together. No rush. No distractions. Just the two of you.</p><a class="text-link" href="#offers" data-i18n="viewPackages">Discover our stays →</a></div>
+    </section>
+    <section class="offers section-pad" id="offers">
+      <div class="section-heading reveal"><p class="eyebrow" data-i18n="offersEyebrow">YOUR ESCAPE STARTS HERE</p><h2 data-i18n="offersTitle">Choose your <em>moment.</em></h2><p data-i18n="offersDescription">Two ways to leave the routine behind, without going far.</p></div>
+      <div class="offer-grid">
+        <article class="offer-card reveal"><div class="offer-image offer-image-one"><span class="offer-tag" data-i18n="oneNightTag">A TASTE OF SHANTI</span></div><div class="offer-body"><p class="eyebrow" data-i18n="oneNightEyebrow">ONE NIGHT · TWO PEOPLE</p><h3 data-i18n="oneNightTitle">A gentle escape for two</h3><div class="offer-price"><span id="one-price">€159</span><small data-i18n="perCouple">/ couple</small></div><ul id="one-features"></ul><a id="one-book" class="btn btn-dark btn-full" target="_blank" rel="noopener noreferrer" data-i18n="checkAvailability">Check availability ↗</a></div></article>
+        <article class="offer-card featured reveal"><div class="offer-image offer-image-two"><span class="offer-tag" data-i18n="weekendTag">THE SIGNATURE EXPERIENCE</span></div><div class="offer-body"><p class="eyebrow" data-i18n="weekendEyebrow">TWO NIGHTS · TWO PEOPLE</p><h3 data-i18n="weekendTitle">A weekend away together</h3><div class="offer-price"><span id="weekend-price">€349</span><small data-i18n="perCouple">/ couple</small></div><ul id="weekend-features"></ul><a id="weekend-book" class="btn btn-dark btn-full" target="_blank" rel="noopener noreferrer" data-i18n="checkAvailability">Check availability ↗</a></div></article>
+      </div>
+      <p class="offer-note" data-i18n="priceNote">Indicative advertised package prices; confirm dates, conditions and availability with SHANTI before booking.</p>
+    </section>
+    <section class="quote-block section-pad"><p class="eyebrow light" data-i18n="quoteEyebrow">RECONNECT WITH WHAT MATTERS</p><h2 data-i18n="quoteTitle">Go somewhere unexpected.<br><em>Come back to each other.</em></h2><a href="#offers" class="btn btn-gold" data-i18n="exploreOffers">Explore the escapes ↗</a></section>
+    <section class="journey section-pad" id="journey"><div class="journey-text reveal"><p class="eyebrow" data-i18n="journeyEyebrow">CLOSER THAN YOU THINK</p><h2 data-i18n="journeyTitle">Your next escape<br><em>is in Lithuania.</em></h2><p data-i18n="journeyDescription">Designed for couples travelling from Poland: trade the familiar for something refreshingly different, without flying across the world.</p><a class="text-link" id="official-site" target="_blank" rel="noopener noreferrer" data-i18n="discoverShanti">Explore the official SHANTI website ↗</a></div><div class="journey-image" role="img" aria-label="Peaceful retreat in nature"></div></section>
+    <section class="bottom-cta section-pad"><p class="eyebrow" data-i18n="bottomEyebrow">MAKE ROOM FOR THE TWO OF YOU</p><h2 data-i18n="bottomTitle">Less distance.<br><em>More discovery.</em></h2><a href="#offers" class="btn btn-gold" data-i18n="book">Book your escape ↗</a></section>
+  </main>
+  <footer class="footer"><div><a class="brand" href="#top">✺ SHANTI <small>RESORT & SPA</small></a><p data-i18n="footerNote">Independent student campaign prototype. Not an official SHANTI website.</p></div><div><p data-i18n="footerRoute">Poland → Lithuania</p><a id="footer-link" href="https://shantiresort.lt/" target="_blank" rel="noopener noreferrer">Official SHANTI website ↗</a></div><span>© <span id="year"></span> SHANTI Campaign Concept</span></footer>
+</body></html>
