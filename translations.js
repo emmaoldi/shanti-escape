@@ -1,6 +1,7 @@
 // All marketing copy in Polish and English lives here.
 window.SHANTI_TRANSLATIONS = {
   pl: {
+    contactNav:"Kontakt",
     navExperience:'Doświadczenie',navOffers:'Pakiety',navJourney:'Odkryj',book:'Zarezerwuj pobyt ↗',
     heroEyebrow:'EGZOTYCZNY ODPOCZYNEK NA LITWIE',heroTitle:'Daleko od codzienności.<br>Blisko domu.',
     heroDescription:'Zostaw codzienność za sobą. Odkryjcie siebie na nowo podczas wypoczynku wellness inspirowanego Indiami — bliżej, niż myślisz.',
@@ -25,6 +26,7 @@ window.SHANTI_TRANSLATIONS = {
     footerNote:'Niezależny studencki prototyp kampanii. To nie jest oficjalna strona SHANTI.',footerRoute:'Polska → Litwa'
   },
   en: {
+    contactNav:"Contact",
     navExperience:'Experience',navOffers:'Offers',navJourney:'Discover',book:'Book your escape ↗',
     heroEyebrow:'AN EXOTIC ESCAPE IN LITHUANIA',heroTitle:'Far from ordinary.<br>Close to home.',
     heroDescription:'Leave everyday life behind. Rediscover each other in an Indian-inspired wellness retreat — closer than you think.',

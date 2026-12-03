@@ -31,3 +31,6 @@ The two supplied promotional prices (€159 and €349) should be reconfirmed be
 
 ## Version 2
 The €399 Wednesday–Friday offer is a proposed campaign concept, not bookable. Existing €159/€349 offers are retained. External booking deep links were replaced with the official homepage because of a reported redirect loop. PL/EN buttons support `?lang=en` and `?lang=pl`. Update the campaignV2 block in translations.js and prices in config.js. Stock images remain placeholders.
+
+## Version 3
+Resort-inspired visual refresh, with official-site image URLs and official contact details. The image subjects, availability and exact official visual styling could not be independently rendered; check them before the pitch and obtain permission before public promotional use.

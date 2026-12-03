@@ -10,13 +10,13 @@ window.SHANTI_CONFIG = {
     overnightBooking: 'https://shantiresort.lt/',
     weekendBooking: 'https://shantiresort.lt/'
   },
-  // Illustrative Unsplash photos, NOT verified photos of SHANTI.
-  // Replace URLs with authorised actual SHANTI photos for your final presentation.
+  // Image links sourced from the official SHANTI website; confirm permission and availability.
+  // Exact image subjects and loading could not be visually verified.
   images: {
-    hero: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=85',
-    spa: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80',
-    room: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80',
-    weekend: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
-    nature: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80'
+    hero: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/690f81b1ad551948fdd4fdd2_DJI_0026.jpg',
+    spa: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/68b66d82a27a5857fcb6353a_patirtis-3.avif',
+    room: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/68b66d8298c13ea5b42eebb0_patirtis-2.avif',
+    weekend: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/68b66d82d7bffaf67bfaaa1e_patirtis-1.avif',
+    nature: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/690f81b1ad551948fdd4fdd2_DJI_0026.jpg'
   }
 };
