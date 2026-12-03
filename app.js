@@ -27,11 +27,6 @@
       if (['heroTitle','introTitle','featureTitle','offersTitle','quoteTitle','journeyTitle','bottomTitle'].includes(key)) el.innerHTML = value;
       else el.textContent = value;
     });
-    q('[data-i18n="galleryLabel"]').textContent=({pl:'ODKRYJ SHANTI',en:'DISCOVER SHANTI',lt:'ATRASKITE SHANTI'})[language];
-    q('[data-i18n="galleryTitle"]').textContent=({pl:'Chwile w SHANTI',en:'Moments at SHANTI',lt:'Akimirkos SHANTI'})[language];
-    q('#gallery-photo').alt=({pl:'Zdjęcie resortu SHANTI',en:'SHANTI resort photograph',lt:'SHANTI poilsio komplekso nuotrauka'})[language];
-    q('.gallery-prev').setAttribute('aria-label',({pl:'Poprzednie zdjęcie',en:'Previous photo',lt:'Ankstesnė nuotrauka'})[language]);
-    q('.gallery-next').setAttribute('aria-label',({pl:'Następne zdjęcie',en:'Next photo',lt:'Kita nuotrauka'})[language]);
     const formatter = new Intl.NumberFormat(({pl:'pl-PL',en:'en-IE',lt:'lt-LT'})[language], {style:'currency', currency:config.currency, maximumFractionDigits:0});
     q('#midweek-price').textContent = formatter.format(config.prices.midweek);
     renderFeatures('#midweek-features', t.midweekFeatures);
@@ -70,7 +65,6 @@
     const photos = config.gallery || [...new Set(Object.values(config.images))]; let current = 0;
     const photo = q('#gallery-photo');
     function gallery(step=0){current=(current+step+photos.length)%photos.length;photo.src=photos[current];q('.gallery-count').textContent=`${current+1} / ${photos.length}`;if(!reduced.matches && photo.animate)photo.animate([{opacity:.3,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:650,easing:'ease-out'});}
-    q('.gallery-prev').addEventListener('click',()=>gallery(-1));q('.gallery-next').addEventListener('click',()=>gallery(1));gallery();
     let pending=false;
     function updateScroll(){const y=window.scrollY;const max=document.documentElement.scrollHeight-innerHeight;q('.reading-progress').style.transform=`scaleX(${max>0?y/max:0})`;q('.hero-photo').style.setProperty('--parallax',reduced.matches?'0px':`${Math.min(y,innerHeight)*.12}px`);pending=false;}
     addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateScroll);}},{passive:true});updateScroll();

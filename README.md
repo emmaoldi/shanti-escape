@@ -1,1 +1,1 @@
-SHANTI 13 — student campaign prototype. Upload all files and images to GitHub Pages. Proposed €399 Wednesday–Friday package; no real bookings. Official logo linked from resort website CDN; loading not verified. All extras subject to approval.
+SHANTI v14 — upload all files to repository root, including images. SPA explorer and repeated gallery removed. Original logo recolored in header. Proposed Wednesday–Friday package €399; booking is a simulation.
