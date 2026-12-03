@@ -65,7 +65,7 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     document.querySelectorAll('.campaign-offer,.story-image,.journey-image,.day-grid article,.quote-block h2,.bottom-cta h2,.faq details,.stat-strip div').forEach(el=>el.classList.add('reveal'));
     document.querySelectorAll('.day-grid article,.stat-strip div,.offer-card').forEach((el,i)=>el.style.setProperty('--delay', `${(i%3)*110}ms`));
-    const photos = [...new Set(Object.values(config.images))]; let current = 0;
+    const photos = config.gallery || [...new Set(Object.values(config.images))]; let current = 0;
     const photo = q('#gallery-photo');
     function gallery(step=0){current=(current+step+photos.length)%photos.length;photo.src=photos[current];q('.gallery-count').textContent=`${current+1} / ${photos.length}`;if(!reduced.matches && photo.animate)photo.animate([{opacity:.3,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:650,easing:'ease-out'});}
     q('.gallery-prev').addEventListener('click',()=>gallery(-1));q('.gallery-next').addEventListener('click',()=>gallery(1));gallery();

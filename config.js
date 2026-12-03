@@ -10,13 +10,7 @@ window.SHANTI_CONFIG = {
     overnightBooking: 'https://shantiresort.lt/',
     weekendBooking: 'https://shantiresort.lt/'
   },
-  // Image links sourced from the official SHANTI website; confirm permission and availability.
-  // Exact image subjects and loading could not be visually verified.
-  images: {
-    hero: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/690f81b1ad551948fdd4fdd2_DJI_0026.jpg',
-    spa: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/68b66d82a27a5857fcb6353a_patirtis-3.avif',
-    room: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/68b66d8298c13ea5b42eebb0_patirtis-2.avif',
-    weekend: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/68b66d82d7bffaf67bfaaa1e_patirtis-1.avif',
-    nature: 'https://cdn.prod.website-files.com/68b5990eb6092df9f2f1bb68/690f81b1ad551948fdd4fdd2_DJI_0026.jpg'
-  }
+  // Photographs supplied by the campaign team, stored locally.
+  images: {hero:'images/pool.webp',spa:'images/sauna.webp',room:'images/room.webp',weekend:'images/bath.webp',nature:'images/lounge.webp'},
+  gallery: ['images/pool.webp','images/spa-hall.webp','images/sauna.webp','images/bath.webp','images/room.webp','images/room-detail.webp','images/doorway.webp','images/lounge.webp','images/dining.webp','images/showers.webp']
 };
