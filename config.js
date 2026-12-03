@@ -4,7 +4,7 @@ window.SHANTI_CONFIG = {
   destination: 'Lithuania',
   defaultLanguage: 'pl',
   currency: 'EUR',
-  prices: { overnight: 159, weekend: 349, midweek: 349 },
+  prices: { overnight: 159, weekend: 349, midweek: 399 },
   links: {
     officialSite: 'https://shantiresort.lt/',
     overnightBooking: 'https://shantiresort.lt/',

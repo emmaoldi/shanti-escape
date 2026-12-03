@@ -1,2 +1,1 @@
-# SHANTI 11 · Midweek Escape
-Upload all files and images to GitHub Pages root. Campaign prototype: Wednesday–Friday only, proposed €349 for two, no real bookings. Dashboard simulates 25 midweek bookings in 90 days. QR and breathing removed.
+SHANTI 13 — student campaign prototype. Upload all files and images to GitHub Pages. Proposed €399 Wednesday–Friday package; no real bookings. Official logo linked from resort website CDN; loading not verified. All extras subject to approval.
