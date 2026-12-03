@@ -28,7 +28,8 @@
       else el.textContent = value;
     });
     const formatter = new Intl.NumberFormat(({pl:'pl-PL',en:'en-IE',lt:'lt-LT'})[language], {style:'currency', currency:config.currency, maximumFractionDigits:0});
-    q('#midweek-price').textContent = formatter.format(config.prices.midweek);
+    q('#midweek-price').textContent = formatter.format(config.prices.midweek)+" – "+formatter.format(config.prices.bathtub);
+    q("#booking-total").textContent=formatter.format(Number(q("#room").value));
     renderFeatures('#midweek-features', t.midweekFeatures);
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language))); 
   }
@@ -56,7 +57,7 @@
     detox.addEventListener('click',()=>{const on=document.body.classList.toggle('quiet-mode');detox.setAttribute('aria-pressed',String(on));syncDetox();});
     const arrival=q('#arrival');
     function dates(){const selected=arrival.value;arrival.replaceChildren();const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1);while(d.getDay()!==3)d.setDate(d.getDate()+1);const fmt=new Intl.DateTimeFormat(({pl:'pl-PL',en:'en-GB',lt:'lt-LT'})[language],{day:'numeric',month:'short',year:'numeric'});for(let i=0;i<13;i++){const end=new Date(d);end.setDate(end.getDate()+2);const value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');arrival.add(new Option(fmt.format(d)+' – '+fmt.format(end),value));d.setDate(d.getDate()+7);}if(selected)arrival.value=selected;}dates();document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',dates));
-    form.addEventListener('input',()=>{q('#date-error').textContent='';q('#booking-result').textContent='';});
+    form.addEventListener('input',()=>{q('#booking-total').textContent=new Intl.NumberFormat(language,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(q('#room').value));q('#date-error').textContent='';q('#booking-result').textContent='';});
     form.addEventListener('submit',e=>{e.preventDefault();const t=translations[language];const day=new Date(arrival.value+'T12:00:00').getDay();if(day!==3){q('#date-error').textContent=t.dateError;return;}q('#date-error').textContent='';q('#booking-result').textContent=t.result;});
     document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{syncDetox();q('#date-error').textContent='';q('#booking-result').textContent='';}));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');

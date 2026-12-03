@@ -1,3 +1,2 @@
-SHANTI v14 — upload all files to repository root, including images. SPA explorer and repeated gallery removed. Original logo recolored in header. Proposed Wednesday–Friday package €399; booking is a simulation.
-
-V15: guest review summaries and ratings from Booking.com (57-review snapshot); not live data. Verify reuse permissions before commercial publication.
+# SHANTI V16
+Student campaign prototype. Upload all files to GitHub Pages. Prices €298 shower / €318 bathtub per couple, per team campaign plan dated 3 December 2026. Booking is simulated; availability and extras require confirmation. Campaign code PL-RECONNECT is for attribution, not a confirmed discount. Reviews retained from V15.
