@@ -4,11 +4,11 @@ window.SHANTI_CONFIG = {
   destination: 'Lithuania',
   defaultLanguage: 'pl',
   currency: 'EUR',
-  prices: { overnight: 159, weekend: 349 },
+  prices: { overnight: 159, weekend: 349, midweek: 399 },
   links: {
     officialSite: 'https://shantiresort.lt/',
-    overnightBooking: 'https://booking.shantiresort.lt/packet/poilsio-laikas-dviems-su-nakvyne-ir-spa-malonumais-savaitgali-v-vii',
-    weekendBooking: 'https://booking.shantiresort.lt/packet/savaitgalio-poilsis-dviems-su-pilnu-maitinimu-2-nakvynes-v-vii'
+    overnightBooking: 'https://shantiresort.lt/',
+    weekendBooking: 'https://shantiresort.lt/'
   },
   // Illustrative Unsplash photos, NOT verified photos of SHANTI.
   // Replace URLs with authorised actual SHANTI photos for your final presentation.

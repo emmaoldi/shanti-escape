@@ -28,3 +28,6 @@ The site does not use a backend. The booking buttons link to the **official SHAN
 - https://booking.shantiresort.lt/
 
 The two supplied promotional prices (€159 and €349) should be reconfirmed before launch. The market is **Poland**, while the physical destination remains **Lithuania**. The Polish travel-market argument still needs researched evidence; Latvian statistics are not applicable to Poland.
+
+## Version 2
+The €399 Wednesday–Friday offer is a proposed campaign concept, not bookable. Existing €159/€349 offers are retained. External booking deep links were replaced with the official homepage because of a reported redirect loop. PL/EN buttons support `?lang=en` and `?lang=pl`. Update the campaignV2 block in translations.js and prices in config.js. Stock images remain placeholders.
