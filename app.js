@@ -20,21 +20,21 @@
   function render() {
     const t = translations[language] || translations.en;
     document.documentElement.lang = language;
-    document.title = 'SHANTI | ' + (language === 'pl' ? 'Odłącz się, by być bliżej.' : 'Disconnect to reconnect.');
+    document.title = 'SHANTI | ' + (({pl:'Odłącz się, by być bliżej.',en:'Disconnect to reconnect.',lt:'Atraskite vienas kitą.'})[language]);
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.dataset.i18n, value = t[key];
       if (typeof value !== 'string') return;
       if (['heroTitle','introTitle','featureTitle','offersTitle','quoteTitle','journeyTitle','bottomTitle'].includes(key)) el.innerHTML = value;
       else el.textContent = value;
     });
-    q('[data-i18n="galleryLabel"]').textContent=language==='pl'?'ODKRYJ SHANTI':'DISCOVER SHANTI';
-    q('[data-i18n="galleryTitle"]').textContent=language==='pl'?'Chwile w SHANTI':'Moments at SHANTI';
-    q('#gallery-photo').alt=language==='pl'?'Zdjęcie resortu SHANTI':'SHANTI resort photograph';
-    q('.gallery-prev').setAttribute('aria-label',language==='pl'?'Poprzednie zdjęcie':'Previous photo');
-    q('.gallery-next').setAttribute('aria-label',language==='pl'?'Następne zdjęcie':'Next photo');
+    q('[data-i18n="galleryLabel"]').textContent=({pl:'ODKRYJ SHANTI',en:'DISCOVER SHANTI',lt:'ATRASKITE SHANTI'})[language];
+    q('[data-i18n="galleryTitle"]').textContent=({pl:'Chwile w SHANTI',en:'Moments at SHANTI',lt:'Akimirkos SHANTI'})[language];
+    q('#gallery-photo').alt=({pl:'Zdjęcie resortu SHANTI',en:'SHANTI resort photograph',lt:'SHANTI poilsio komplekso nuotrauka'})[language];
+    q('.gallery-prev').setAttribute('aria-label',({pl:'Poprzednie zdjęcie',en:'Previous photo',lt:'Ankstesnė nuotrauka'})[language]);
+    q('.gallery-next').setAttribute('aria-label',({pl:'Następne zdjęcie',en:'Next photo',lt:'Kita nuotrauka'})[language]);
     renderFeatures('#one-features', t.overnightFeatures);
     renderFeatures('#weekend-features', t.weekendFeatures);
-    const formatter = new Intl.NumberFormat(language === 'pl' ? 'pl-PL' : 'en-IE', {style:'currency', currency:config.currency, maximumFractionDigits:0});
+    const formatter = new Intl.NumberFormat(({pl:'pl-PL',en:'en-IE',lt:'lt-LT'})[language], {style:'currency', currency:config.currency, maximumFractionDigits:0});
     q('#one-price').textContent = formatter.format(config.prices.overnight);
     q('#weekend-price').textContent = formatter.format(config.prices.weekend);
     q('#midweek-price').textContent = formatter.format(config.prices.midweek);
