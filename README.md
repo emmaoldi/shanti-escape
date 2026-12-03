@@ -1,1 +1,2 @@
-SHANTI v10 — upload all files and images to GitHub Pages. PL/EN/LT. No QR or breathing section. Campaign prototype; midweek offer and transfer unconfirmed, booking simulated. Dashboard simulated.
+# SHANTI 11 · Midweek Escape
+Upload all files and images to GitHub Pages root. Campaign prototype: Wednesday–Friday only, proposed €349 for two, no real bookings. Dashboard simulates 25 midweek bookings in 90 days. QR and breathing removed.

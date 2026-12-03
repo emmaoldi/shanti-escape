@@ -32,22 +32,16 @@
     q('#gallery-photo').alt=({pl:'Zdjęcie resortu SHANTI',en:'SHANTI resort photograph',lt:'SHANTI poilsio komplekso nuotrauka'})[language];
     q('.gallery-prev').setAttribute('aria-label',({pl:'Poprzednie zdjęcie',en:'Previous photo',lt:'Ankstesnė nuotrauka'})[language]);
     q('.gallery-next').setAttribute('aria-label',({pl:'Następne zdjęcie',en:'Next photo',lt:'Kita nuotrauka'})[language]);
-    renderFeatures('#one-features', t.overnightFeatures);
-    renderFeatures('#weekend-features', t.weekendFeatures);
     const formatter = new Intl.NumberFormat(({pl:'pl-PL',en:'en-IE',lt:'lt-LT'})[language], {style:'currency', currency:config.currency, maximumFractionDigits:0});
-    q('#one-price').textContent = formatter.format(config.prices.overnight);
-    q('#weekend-price').textContent = formatter.format(config.prices.weekend);
     q('#midweek-price').textContent = formatter.format(config.prices.midweek);
     renderFeatures('#midweek-features', t.midweekFeatures);
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language))); 
   }
   function init() {
     q('#year').textContent = new Date().getFullYear();
-    q('#one-book').href = config.links.overnightBooking;
-    q('#weekend-book').href = config.links.weekendBooking;
     q('#official-site').href = config.links.officialSite;
     q('#footer-link').href = config.links.officialSite;
-    const targets = {'.hero-photo':config.images.hero,'.image-one':config.images.spa,'.offer-image-one':config.images.room,'.offer-image-two':config.images.weekend,'.journey-image':config.images.nature};
+    const targets = {'.hero-photo':config.images.hero,'.image-one':config.images.spa,'.journey-image':config.images.nature};
     for (const [selector,url] of Object.entries(targets)) {
       if (url) q(selector).style.backgroundImage = 'url("' + url.replace(/["()]/g, '') + '")';
     }
@@ -65,9 +59,10 @@
     const detox=q('#detox-toggle'), form=q('#booking-form');
     function syncDetox(){detox.dataset.i18n=document.body.classList.contains('quiet-mode')?'detoxOff':'detoxOn';detox.textContent=translations[language][detox.dataset.i18n];}
     detox.addEventListener('click',()=>{const on=document.body.classList.toggle('quiet-mode');detox.setAttribute('aria-pressed',String(on));syncDetox();});
-    const arrival=q('#arrival'); const today=new Date(); arrival.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+    const arrival=q('#arrival');
+    function dates(){const selected=arrival.value;arrival.replaceChildren();const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1);while(d.getDay()!==3)d.setDate(d.getDate()+1);const fmt=new Intl.DateTimeFormat(({pl:'pl-PL',en:'en-GB',lt:'lt-LT'})[language],{day:'numeric',month:'short',year:'numeric'});for(let i=0;i<13;i++){const end=new Date(d);end.setDate(end.getDate()+2);const value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');arrival.add(new Option(fmt.format(d)+' – '+fmt.format(end),value));d.setDate(d.getDate()+7);}if(selected)arrival.value=selected;}dates();document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',dates));
     form.addEventListener('input',()=>{q('#date-error').textContent='';q('#booking-result').textContent='';});
-    form.addEventListener('submit',e=>{e.preventDefault();const t=translations[language];const day=new Date(arrival.value+'T12:00:00').getDay();if(day!==(q('#package').value==='midweek'?3:5)){q('#date-error').textContent=t.dateError;return;}q('#date-error').textContent='';q('#booking-result').textContent=t.result;});
+    form.addEventListener('submit',e=>{e.preventDefault();const t=translations[language];const day=new Date(arrival.value+'T12:00:00').getDay();if(day!==3){q('#date-error').textContent=t.dateError;return;}q('#date-error').textContent='';q('#booking-result').textContent=t.result;});
     document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{syncDetox();q('#date-error').textContent='';q('#booking-result').textContent='';}));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     document.querySelectorAll('.campaign-offer,.story-image,.journey-image,.day-grid article,.quote-block h2,.bottom-cta h2,.faq details,.stat-strip div').forEach(el=>el.classList.add('reveal'));
