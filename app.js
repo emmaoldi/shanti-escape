@@ -51,7 +51,7 @@
     for (const [selector,url] of Object.entries(targets)) {
       if (url) q(selector).style.backgroundImage = 'url("' + url.replace(/["()]/g, '') + '")';
     }
-    q('#proposal-link').href=config.links.officialSite;
+    
     document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.lang; try {localStorage.setItem('shanti-language',language); const u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u);} catch {} render(); document.querySelectorAll("[data-i18n]").forEach(el=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches && el.animate) el.animate([{opacity:.35},{opacity:1}],{duration:350});});}));
     q('#menu-toggle').addEventListener('click', () => {
       const open = document.body.classList.toggle('menu-open');
@@ -62,6 +62,13 @@
       q('#menu-toggle').setAttribute('aria-expanded', 'false');
     }));
     render();
+    const detox=q('#detox-toggle'), form=q('#booking-form');
+    function syncDetox(){detox.dataset.i18n=document.body.classList.contains('quiet-mode')?'detoxOff':'detoxOn';detox.textContent=translations[language][detox.dataset.i18n];}
+    detox.addEventListener('click',()=>{const on=document.body.classList.toggle('quiet-mode');detox.setAttribute('aria-pressed',String(on));syncDetox();});
+    const arrival=q('#arrival'); const today=new Date(); arrival.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+    form.addEventListener('input',()=>{q('#date-error').textContent='';q('#booking-result').textContent='';});
+    form.addEventListener('submit',e=>{e.preventDefault();const t=translations[language];const day=new Date(arrival.value+'T12:00:00').getDay();if(day!==(q('#package').value==='midweek'?3:5)){q('#date-error').textContent=t.dateError;return;}q('#date-error').textContent='';q('#booking-result').textContent=t.result;});
+    document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{syncDetox();q('#date-error').textContent='';q('#booking-result').textContent='';}));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     document.querySelectorAll('.campaign-offer,.story-image,.journey-image,.day-grid article,.quote-block h2,.bottom-cta h2,.faq details,.stat-strip div').forEach(el=>el.classList.add('reveal'));
     document.querySelectorAll('.day-grid article,.stat-strip div,.offer-card').forEach((el,i)=>el.style.setProperty('--delay', `${(i%3)*110}ms`));

@@ -1,1 +1,1 @@
-SHANTI v5 — upload all six root files and the images folder to GitHub Pages. Local photos supplied by team; confirm publication rights. Proposed midweek offer is not a confirmed booking. Motion respects reduced-motion settings. PL/EN via query parameter. Open index.html locally to preview.
+SHANTI v6. Upload all files and images/ to GitHub Pages root. QR points to Polish campaign with UTM. €349 midweek is an assumption; booking is a demo only. No data sent. Quiet mode respects reduced motion.
