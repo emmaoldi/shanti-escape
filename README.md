@@ -34,3 +34,6 @@ The €399 Wednesday–Friday offer is a proposed campaign concept, not bookable
 
 ## Version 3
 Resort-inspired visual refresh, with official-site image URLs and official contact details. The image subjects, availability and exact official visual styling could not be independently rendered; check them before the pitch and obtain permission before public promotional use.
+
+## V4
+Cinematic entrance, scroll reveals, progress indicator, parallax, manual photo gallery and reduced-motion support. External image availability remains unverified.

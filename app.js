@@ -27,6 +27,11 @@
       if (['heroTitle','introTitle','featureTitle','offersTitle','quoteTitle','journeyTitle','bottomTitle'].includes(key)) el.innerHTML = value;
       else el.textContent = value;
     });
+    q('[data-i18n="galleryLabel"]').textContent=language==='pl'?'ODKRYJ SHANTI':'DISCOVER SHANTI';
+    q('[data-i18n="galleryTitle"]').textContent=language==='pl'?'Chwile w SHANTI':'Moments at SHANTI';
+    q('#gallery-photo').alt=language==='pl'?'Zdjęcie resortu SHANTI':'SHANTI resort photograph';
+    q('.gallery-prev').setAttribute('aria-label',language==='pl'?'Poprzednie zdjęcie':'Previous photo');
+    q('.gallery-next').setAttribute('aria-label',language==='pl'?'Następne zdjęcie':'Next photo');
     renderFeatures('#one-features', t.overnightFeatures);
     renderFeatures('#weekend-features', t.weekendFeatures);
     const formatter = new Intl.NumberFormat(language === 'pl' ? 'pl-PL' : 'en-IE', {style:'currency', currency:config.currency, maximumFractionDigits:0});
@@ -47,7 +52,7 @@
       if (url) q(selector).style.backgroundImage = 'url("' + url.replace(/["()]/g, '') + '")';
     }
     q('#proposal-link').href=config.links.officialSite;
-    document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.lang; try {localStorage.setItem('shanti-language',language); const u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u);} catch {} render();}));
+    document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.lang; try {localStorage.setItem('shanti-language',language); const u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u);} catch {} render(); document.querySelectorAll("[data-i18n]").forEach(el=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches && el.animate) el.animate([{opacity:.35},{opacity:1}],{duration:350});});}));
     q('#menu-toggle').addEventListener('click', () => {
       const open = document.body.classList.toggle('menu-open');
       q('#menu-toggle').setAttribute('aria-expanded', String(open));
@@ -57,6 +62,17 @@
       q('#menu-toggle').setAttribute('aria-expanded', 'false');
     }));
     render();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.campaign-offer,.story-image,.journey-image,.day-grid article,.quote-block h2,.bottom-cta h2,.faq details,.stat-strip div').forEach(el=>el.classList.add('reveal'));
+    document.querySelectorAll('.day-grid article,.stat-strip div,.offer-card').forEach((el,i)=>el.style.setProperty('--delay', `${(i%3)*110}ms`));
+    const photos = [...new Set(Object.values(config.images))]; let current = 0;
+    const photo = q('#gallery-photo');
+    function gallery(step=0){current=(current+step+photos.length)%photos.length;photo.src=photos[current];q('.gallery-count').textContent=`${current+1} / ${photos.length}`;if(!reduced.matches && photo.animate)photo.animate([{opacity:.3,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:650,easing:'ease-out'});}
+    q('.gallery-prev').addEventListener('click',()=>gallery(-1));q('.gallery-next').addEventListener('click',()=>gallery(1));gallery();
+    let pending=false;
+    function updateScroll(){const y=window.scrollY;const max=document.documentElement.scrollHeight-innerHeight;q('.reading-progress').style.transform=`scaleX(${max>0?y/max:0})`;q('.hero-photo').style.setProperty('--parallax',reduced.matches?'0px':`${Math.min(y,innerHeight)*.12}px`);pending=false;}
+    addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateScroll);}},{passive:true});updateScroll();
+    if(!reduced.matches)document.documentElement.classList.add('motion-ready');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (entry.isIntersecting) {entry.target.classList.add('is-visible'); observer.unobserve(entry.target);}
